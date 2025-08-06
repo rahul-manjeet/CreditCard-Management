@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_embedded_help_role">
+    <sys_embedded_help_role action="INSERT_OR_UPDATE">
+        <order>1000</order>
+        <role display_value="x_snc_debit_card_0.user" name="x_snc_debit_card_0.user">3b8cd80c0f5faa10769368e530d1b238</role>
+        <sys_class_name>sys_embedded_help_role</sys_class_name>
+        <sys_created_by>manjeet.kumar@snc</sys_created_by>
+        <sys_created_on>2025-08-06 12:18:49</sys_created_on>
+        <sys_id>338cd80c0f5faa10769368e530d1b246</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>3b8cd80c0f5faa10769368e530d1b238</sys_name>
+        <sys_package display_value="Debit card Management" source="x_snc_debit_card_0">778c980c0f5faa10769368e530d1b294</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Debit card Management">778c980c0f5faa10769368e530d1b294</sys_scope>
+        <sys_update_name>sys_embedded_help_role_338cd80c0f5faa10769368e530d1b246</sys_update_name>
+        <sys_updated_by>manjeet.kumar@snc</sys_updated_by>
+        <sys_updated_on>2025-08-06 12:18:49</sys_updated_on>
+    </sys_embedded_help_role>
+</record_update>
