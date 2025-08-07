@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ws_operation">
+    <sys_ws_operation action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <consumes>application/json</consumes>
+        <consumes_customized>false</consumes_customized>
+        <default_operation_uri/>
+        <enforce_acl>cf9d01be3790200044e0bfc8bcbe5df1</enforce_acl>
+        <http_method>POST</http_method>
+        <name>generateAIRecommendation</name>
+        <operation_script><![CDATA[
+(function process(/*RESTAPIRequest*/ request, /*RESTAPIResponse*/ response) {
+    try {
+        var requestBody = request.body.data;
+        var prompt = requestBody.prompt;
+        var context = requestBody.context || '';
+        
+        // OpenAI API Configuration
+        var openaiApiKey = gs.getProperty('x_snc_debit_card_0.openai_api_key', '');
+        if (!openaiApiKey) {
+            response.setStatus(500);
+            response.setBody({
+                error: 'OpenAI API key not configured',
+                message: 'Please configure the OpenAI API key in system properties'
+            });
+            return;
+        }
+        
+        // Prepare OpenAI request
+        var openaiRequest = new sn_ws.RESTMessageV2();
+        openaiRequest.setEndpoint('https://api.openai.com/v1/chat/completions');
+        openaiRequest.setHttpMethod('POST');
+        openaiRequest.setRequestHeader('Authorization', 'Bearer ' + openaiApiKey);
+        openaiRequest.setRequestHeader('Content-Type', 'application/json');
+        
+        var payload = {
+            model: 'gpt-4',
+            messages: [
+                {
+                    role: 'system',
+                    content: 'You are an AI assistant for a credit card management system. Provide helpful, accurate, and concise responses related to credit cards, transactions, and financial advice.'
+                },
+                {
+                    role: 'user',
+                    content: prompt + (context ? '\n\nContext: ' + context : '')
+                }
+            ],
+            max_tokens: 500,
+            temperature: 0.7
+        };
+        
+        openaiRequest.setRequestBody(JSON.stringify(payload));
+        
+        // Execute request
+        var openaiResponse = openaiRequest.execute();
+        var responseBody = openaiResponse.getBody();
+        var statusCode = openaiResponse.getStatusCode();
+        
+        if (statusCode == 200) {
+            var aiResponse = JSON.parse(responseBody);
+            var recommendation = aiResponse.choices[0].message.content;
+            
+            response.setStatus(200);
+            response.setBody({
+                success: true,
+                recommendation: recommendation,
+                timestamp: new GlideDateTime().toString()
+            });
+        } else {
+            gs.error('OpenAI API Error: ' + responseBody);
+            response.setStatus(500);
+            response.setBody({
+                error: 'OpenAI API Error',
+                message: 'Failed to generate AI recommendation',
+                details: responseBody
+            });
+        }
+        
+    } catch (error) {
+        gs.error('AI Integration Error: ' + error.toString());
+        response.setStatus(500);
+        response.setBody({
+            error: 'Internal Server Error',
+            message: error.toString()
+        });
+    }
+})(request, response);
+]]></operation_script>
+        <operation_uri>/api/x_snc_debit_card_0/ai/recommendation</operation_uri>
+        <produces>application/json</produces>
+        <produces_customized>false</produces_customized>
+        <relative_path>/recommendation</relative_path>
+        <request_example>{"prompt": "Analyze this transaction data for fraud", "context": "Transaction data here"}</request_example>
+        <response_example>{"success": true, "recommendation": "AI analysis result", "timestamp": "2025-08-07 05:00:00"}</response_example>
+        <short_description>Generate AI recommendations using OpenAI GPT-4</short_description>
+        <sys_class_name>sys_ws_operation</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-08-07 05:10:00</sys_created_on>
+        <sys_id>ai001000000000000000000000000001</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>generateAIRecommendation</sys_name>
+        <sys_package display_value="Debit card Management" source="x_snc_debit_card_0">778c980c0f5faa10769368e530d1b294</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Debit card Management">778c980c0f5faa10769368e530d1b294</sys_scope>
+        <sys_update_name>sys_ws_operation_ai001000000000000000000000000001</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-08-07 05:10:00</sys_updated_on>
+        <web_service_definition/>
+        <web_service_version/>
+    </sys_ws_operation>
+</record_update>
