@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="item_option_new">
+    <item_option_new action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <attributes/>
+        <cat_item display_value="Apply for Credit Card">rp001000000000000000000000000001</cat_item>
+        <choice_direction>down</choice_direction>
+        <choice_field/>
+        <choice_table/>
+        <default_value/>
+        <delivery_plan/>
+        <description>Enter your annual income for credit assessment</description>
+        <display_title>true</display_title>
+        <do_not_select_first>false</do_not_select_first>
+        <dynamic_creation>false</dynamic_creation>
+        <dynamic_creation_script/>
+        <dynamic_default_value/>
+        <dynamic_ref_qual/>
+        <example_text>500000</example_text>
+        <field/>
+        <global>true</global>
+        <help_tag/>
+        <help_text>Enter your annual income in INR (Indian Rupees)</help_text>
+        <include_none>false</include_none>
+        <layout/>
+        <list_table/>
+        <lookup_label/>
+        <lookup_price/>
+        <lookup_table/>
+        <lookup_unique/>
+        <lookup_value/>
+        <macro/>
+        <mandatory>true</mandatory>
+        <mask/>
+        <max_length>40</max_length>
+        <name>annual_income</name>
+        <order>200</order>
+        <pricing_implications>false</pricing_implications>
+        <question_text>Annual Income (INR)</question_text>
+        <read_only>false</read_only>
+        <reference_qual/>
+        <regex/>
+        <scale_max>5</scale_max>
+        <scale_min>0</scale_min>
+        <show_help>false</show_help>
+        <show_help_on_load>false</show_help_on_load>
+        <sp_widget/>
+        <summary_macro/>
+        <sys_class_name>item_option_new</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-08-07 05:00:00</sys_created_on>
+        <sys_id>var02000000000000000000000000001</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Annual Income</sys_name>
+        <sys_package display_value="Debit card Management" source="x_snc_debit_card_0">778c980c0f5faa10769368e530d1b294</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Debit card Management">778c980c0f5faa10769368e530d1b294</sys_scope>
+        <sys_update_name>item_option_new_var02000000000000000000000000001</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-08-07 05:00:00</sys_updated_on>
+        <tooltip/>
+        <type>4</type>
+        <use_confirmation>false</use_confirmation>
+        <variable_set/>
+        <visible_bundle>true</visible_bundle>
+        <visible_guide>true</visible_guide>
+        <visible_standalone>true</visible_standalone>
+        <visible_summary>true</visible_summary>
+        <write_roles/>
+    </item_option_new>
+</record_update>

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_ui_action">
+    <sys_ui_action action="INSERT_OR_UPDATE">
+        <action_name/>
+        <active>true</active>
+        <client>true</client>
+        <client_script_v2><![CDATA[
+function askAI() {
+    var question = prompt("Ask AI about your credit card or transactions:", "What was my highest transaction this month?");
+    if (question && question.trim() !== '') {
+        
+        // Show loading message
+        var loadingMsg = new GlideModal('ai_loading');
+        loadingMsg.setTitle('AI Assistant');
+        loadingMsg.setBody('<div style="text-align:center;padding:20px;"><i class="fa fa-spinner fa-spin fa-2x"></i><br><br>AI is analyzing your question...</div>');
+        loadingMsg.render();
+        
+        // Prepare context data
+        var contextData = {
+            recordId: g_form.getUniqueValue(),
+            tableName: g_form.getTableName(),
+            userQuestion: question
+        };
+        
+        // Call server-side script to get AI response
+        var ga = new GlideAjax('x_snc_debit_card_0.AIAssistantUtil');
+        ga.addParam('sysparm_name', 'processUserQuestion');
+        ga.addParam('sysparm_question', question);
+        ga.addParam('sysparm_context', JSON.stringify(contextData));
+        
+        ga.getXMLAnswer(function(response) {
+            loadingMsg.destroy();
+            
+            try {
+                var result = JSON.parse(response);
+                if (result.success) {
+                    // Display AI response in a modal
+                    var responseModal = new GlideModal('ai_response');
+                    responseModal.setTitle('AI Assistant Response');
+                    responseModal.setBody(
+                        '<div style="padding:15px;">' +
+                        '<div style="background:#f8f9fa;border-left:4px solid #007bff;padding:15px;margin-bottom:15px;">' +
+                        '<strong>Your Question:</strong><br>' + question + 
+                        '</div>' +
+                        '<div style="background:#f8f9fa;border-left:4px solid #28a745;padding:15px;">' +
+                        '<strong>AI Response:</strong><br>' + result.response + 
+                        '</div>' +
+                        '</div>'
+                    );
+                    responseModal.render();
+                } else {
+                    alert('AI Assistant Error: ' + result.message);
+                }
+            } catch (e) {
+                alert('Error processing AI response. Please try again.');
+            }
+        });
+    }
+}
+
+askAI();
+]]></client_script_v2>
+        <condition/>
+        <form_action>true</form_action>
+        <form_button>true</form_button>
+        <form_button_v2>false</form_button_v2>
+        <form_context_menu>false</form_context_menu>
+        <form_menu_button_v2>false</form_menu_button_v2>
+        <form_style/>
+        <list_action>false</list_action>
+        <list_banner_button>false</list_banner_button>
+        <list_button>false</list_button>
+        <list_choice>false</list_choice>
+        <list_context_menu>false</list_context_menu>
+        <list_save_with_form_button>false</list_save_with_form_button>
+        <list_style/>
+        <name>ask_ai</name>
+        <onclick/>
+        <order>100</order>
+        <script/>
+        <show_insert>false</show_insert>
+        <show_multiple_update>false</show_multiple_update>
+        <show_query>false</show_query>
+        <show_update>true</show_update>
+        <sys_class_name>sys_ui_action</sys_class_name>
+        <sys_created_by>system</sys_created_by>
+        <sys_created_on>2025-08-07 05:25:00</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>ui001000000000000000000000000001</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Ask AI</sys_name>
+        <sys_package display_value="Debit card Management" source="x_snc_debit_card_0">778c980c0f5faa10769368e530d1b294</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Debit card Management">778c980c0f5faa10769368e530d1b294</sys_scope>
+        <sys_update_name>sys_ui_action_ui001000000000000000000000000001</sys_update_name>
+        <sys_updated_by>system</sys_updated_by>
+        <sys_updated_on>2025-08-07 05:25:00</sys_updated_on>
+        <table>x_snc_debit_card_0_credit_card_request</table>
+    </sys_ui_action>
+</record_update>
